@@ -72,6 +72,8 @@ svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .project-preview:hover > img:first-child, .project-preview:focus-visible > img:first-child { filter: brightness(1.04); }
 .project-preview-teched { background: #f3ead8; }
 .project-preview-teched > img:first-child { object-fit: contain; object-position: center; }
+.project-preview-with-mobile { background: #12366f; }
+.project-preview-with-mobile > img:first-child { object-fit: cover; object-position: top center; }
 .project-mobile-preview { position: absolute; z-index: 1; right: 6%; bottom: 4%; width: auto !important; height: 90% !important; max-width: 34%; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; box-shadow: 0 18px 44px rgba(0,0,0,.5); object-fit: cover; object-position: top center; transition: transform 0.35s ease; }
 .project-preview:hover .project-mobile-preview, .project-preview:focus-visible .project-mobile-preview { transform: translateY(-4px); }
 .coming-soon-preview { display: flex; align-items: center; justify-content: center; border-style: dashed; background: linear-gradient(135deg, #151518, #1d1d21); }
@@ -85,6 +87,9 @@ svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .project-info p { max-width: 560px; color: #a5a5ac; line-height: 1.6; }
 .tags { display: flex; gap: 8px; margin-top: 18px; }
 .tags span { border: 1px solid #3a3a40; border-radius: 30px; padding: 7px 12px; color: #b0b0b5; font-size: 12px; }
+.projects-more { display: flex; justify-content: center; margin-top: 48px; }
+.projects-more-button { min-width: 180px; min-height: 48px; padding: 0 16px; box-shadow: 0 6px 20px rgba(201,242,122,.18); font-size: 14px; }
+.projects-more-button svg { width: 16px; }
 
 .about { max-width: 1180px; margin: 0 auto 130px; padding: 120px 24px; border-top: 1px solid #2c2c31; border-bottom: 1px solid #2c2c31; display: grid; grid-template-columns: 25% 75%; }
 .about-label { color: #c9f27a; font-size: 23px; font-weight: 750; text-transform: uppercase; letter-spacing: 2.4px; }
@@ -155,6 +160,7 @@ footer a { color: #85858b; text-decoration: none; }
   .section-heading { display: block; }
   .section-heading h2 { margin-top: 12px; font-size: 40px; }
   .project-preview { height: clamp(220px, 70vw, 300px); aspect-ratio: auto; }
+  .projects-more-button { width: auto; }
   .about { margin-bottom: 80px; padding: 80px 18px; }
   .about-content h2 { font-size: 42px; }
   .capabilities { padding: 20px 18px 70px; }

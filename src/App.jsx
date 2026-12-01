@@ -12,12 +12,34 @@ const projects = [
     tags: ['React', 'JavaScript', 'Supabase'],
   },
   {
+    title: 'Apex Dreams Ltd',
+    description:
+      'A responsive brand website for RootMax Bitters, featuring its premium product, African botanical roots, and brand story.',
+    image: '/projects/apex-dreams-desktop.png',
+    imageAlt: 'Apex Dreams Ltd desktop homepage featuring RootMax Bitters',
+    mobileImage: '/projects/apex-dreams-mobile.png',
+    mobileImageAlt: 'Apex Dreams Ltd homepage displayed on a mobile screen',
+    url: 'https://github.com/OnyinyeeA/Apex-Dreams-homepage',
+    tags: ['Web Design', 'Responsive UI', 'Branding'],
+  },
+  {
+    title: 'Aptech Computer Education',
+    description:
+      'A responsive education landing page highlighting Aptech career opportunities, international certification, and the JPTP program.',
+    image: '/projects/aptech-desktop.png',
+    imageAlt: 'Aptech Computer Education desktop landing page',
+    mobileImage: '/projects/aptech-mobile.png',
+    mobileImageAlt: 'Aptech Computer Education mobile landing page',
+    url: 'https://github.com/OnyinyeeA/Aptech-Landingpage',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
     title: 'TravelSmart',
     description:
       'A responsive travel discovery platform designed to help users explore destinations, trip itineraries, and curated travel guides.',
     image: '/projects/travelsmart.png',
     imageAlt: 'TravelSmart website screenshot',
-    url: 'https://onyinyeea.github.io/TravelSmart/',
+    url: 'https://github.com/OnyinyeeA/TravelSmart',
     tags: ['HTML', 'CSS', 'JavaScript'],
   },
 ]
@@ -232,25 +254,29 @@ function App() {
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
-                <a
-                  className={`project-preview${project.mobileImage ? ' project-preview-teched' : ''}`}
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${project.title} project${project.mobileImage ? ' with desktop and iPhone 16 previews' : ''}`}
+                <div
+                  className={`project-preview${project.mobileImage ? ' project-preview-with-mobile' : ''}${project.title === 'TechEd Academy' ? ' project-preview-teched' : ''}`}
                 >
                   <img src={project.image} alt={project.imageAlt} />
                   {project.mobileImage && (
                     <img
                       className="project-mobile-preview"
                       src={project.mobileImage}
-                      alt="TechEd Academy homepage displayed at iPhone 16 size"
+                      alt={project.mobileImageAlt || `${project.title} homepage displayed at mobile size`}
                     />
                   )}
-                  <span className="project-preview-overlay">
-                    View project <ArrowIcon />
-                  </span>
-                </a>
+                  {project.url && (
+                    <a
+                      className="project-preview-overlay"
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} project`}
+                    >
+                      View project <ArrowIcon />
+                    </a>
+                  )}
+                </div>
                 <div className="project-info">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
@@ -262,16 +288,17 @@ function App() {
                 </div>
               </article>
             ))}
-            {[1, 2].map((placeholder) => (
-              <article className="project-card" key={`coming-soon-${placeholder}`}>
-                <div className="project-preview coming-soon-preview">
-                  <span className="coming-soon-label">Coming soon</span>
-                </div>
-                <div className="project-info">
-                  <h3>Coming soon</h3>
-                </div>
-              </article>
-            ))}
+          </div>
+          <div className="projects-more">
+            <a
+              className="primary-button projects-more-button"
+              href="https://github.com/OnyinyeeA"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See more projects on GitHub"
+            >
+              See more<ArrowIcon />
+            </a>
           </div>
         </section>
 
